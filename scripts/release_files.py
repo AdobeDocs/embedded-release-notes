@@ -5,6 +5,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import toast_registry  # noqa: E402
+
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -72,6 +75,30 @@ def validate(repo_root):
                 errors.append(
                     f"toast {toast.get('id')} references missing request: {source_request}"
                 )
+    errors.extend(validate_localized_registries(repo_root, registry))
+    return errors
+
+
+def validate_localized_registries(repo_root, english):
+    """toast.<language>.json: valid, linked to hub.<language>.html, same surfaces and ids as English."""
+    errors = []
+    for path in sorted(repo_root.glob("toast.*.json")):
+        locale = toast_registry.locale_of(path)
+        if locale is None:
+            errors.append(f"{path.name}: the language code is not valid (expected toast.<language>.json)")
+            continue
+        try:
+            localized = load_json(path)
+        except ValueError as error:
+            errors.append(str(error))
+            continue
+        errors.extend(f"{path.name}: {e}" for e in toast_registry.validate_registry(localized, repo_root, locale))
+        for surface, toast in localized.get("surfaces", {}).items():
+            base = english.get("surfaces", {}).get(surface)
+            if base is None:
+                errors.append(f"{path.name}: surface {surface} does not exist in toast.json")
+            elif base.get("id") != toast.get("id"):
+                errors.append(f"{path.name}: surface {surface} must keep the English id {base.get('id')}")
     return errors
 
 

@@ -118,5 +118,46 @@ class ReleaseFilesTest(unittest.TestCase):
             self.assertIn("requires exactly one surface entry", result.stderr)
 
 
+class LocalizedValidationTest(unittest.TestCase):
+    def run_validate(self, root):
+        return subprocess.run([sys.executable, str(SCRIPT), "--repo-root", str(root), "validate"], capture_output=True, text=True)
+
+    def make(self, root, localized_id="loyalty-2026-10-loyalty", surface="loyalty", name="toast.fr.json"):
+        (root / "requests/ajo/2026/10").mkdir(parents=True)
+        request = {"products": ["ajo"], "deliverables": ["hub", "toast"], "year": 2026, "month": 10, "slug": "loyalty",
+                   "status": "generated", "toast": {"surface": "loyalty"}, "output_directory": "generated/ajo/2026/10/loyalty/"}
+        (root / "requests/ajo/2026/10/loyalty.json").write_text(json.dumps(request), encoding="utf-8")
+        hub = root / "generated/ajo/2026/10/loyalty"
+        hub.mkdir(parents=True)
+        (hub / "hub.html").write_text("<html></html>", encoding="utf-8")
+        (hub / "hub.fr.html").write_text("<html></html>", encoding="utf-8")
+
+        def entry(identifier, href, label):
+            return {"id": identifier, "surface": surface, "release": {"year": 2026, "month": 10, "slug": "loyalty", "label": label},
+                    "title": "T", "items": [{"icon": {"name": "a", "foreground": "#000000", "background": "#ffffff"}, "title": "a", "description": "a"}] * 2,
+                    "action": {"label": "L", "href": href}, "dismiss": {"label": "D"}, "source_request": "requests/ajo/2026/10/loyalty.json"}
+
+        (root / "toast.json").write_text(json.dumps({"schema_version": 1, "surfaces": {"loyalty": dict(entry("loyalty-2026-10-loyalty", "generated/ajo/2026/10/loyalty/hub.html", "Oct"), surface="loyalty")}}), encoding="utf-8")
+        (root / name).write_text(json.dumps({"schema_version": 1, "surfaces": {surface: entry(localized_id, "generated/ajo/2026/10/loyalty/hub.fr.html", "Oct")}}), encoding="utf-8")
+
+    def test_consistent_localized_registry_is_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(Path(d))
+            result = self.run_validate(Path(d))
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_localized_id_must_stay_the_english_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(Path(d), localized_id="loyalty-2026-10-autre")
+            result = self.run_validate(Path(d))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("English id", result.stderr)
+
+    def test_unknown_language_file_name_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.make(Path(d), name="toast.FRANCAIS.json")
+            self.assertNotEqual(self.run_validate(Path(d)).returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()
