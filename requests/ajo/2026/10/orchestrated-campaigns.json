@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "generated",
+  "products": [
+    "ajo"
+  ],
+  "deliverables": [
+    "hub",
+    "toast"
+  ],
+  "year": 2026,
+  "month": 10,
+  "slug": "orchestrated-campaigns",
+  "theme": "Orchestrated campaigns",
+  "persona": "Marketer",
+  "release_scope": "last-two-releases",
+  "release_value": "November and October 2026 releases (Orchestrated campaigns), each in its own tab; Coming Soon from the November Coming soon accordion, no pre-release links",
+  "include": [
+    "Items that name orchestrated campaigns, including cross-feature items (custom outbound channel, custom metadata)"
+  ],
+  "exclude": [
+    "Items for Journeys, Decisioning and other categories that do not mention orchestrated campaigns"
+  ],
+  "source_repos": [
+    "Adobe-Enterprise-Docs/journey-optimizer.en"
+  ],
+  "output_directory": "generated/ajo/2026/10/orchestrated-campaigns/",
+  "created_on": "2026-11-12",
+  "toast": {
+    "surface": "orchestrated-campaigns"
+  }
+}
