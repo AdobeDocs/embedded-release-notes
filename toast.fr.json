@@ -8,9 +8,9 @@
         "year": 2026,
         "month": 10,
         "slug": "loyalty",
-        "label": "Exemple : nouveautés Loyalty d'octobre '26"
+        "label": "Mises à jour Loyalty d’octobre ’26"
       },
-      "title": "Exemple : quoi de neuf pour Loyalty",
+      "title": "Quoi de neuf pour Loyalty",
       "items": [
         {
           "icon": {
@@ -18,8 +18,8 @@
             "foreground": "#146C43",
             "background": "#A8E5C8"
           },
-          "title": "Exemple : trouvez le prochain défi à fort impact",
-          "description": "Texte de test en français.",
+          "title": "Trouvez le prochain défi à fort impact",
+          "description": "Les opportunités mettent en évidence les tendances détectées par l’IA et vous permettent de créer un défi ciblé avec l’IA.",
           "href": "generated/ajo/2026/10/loyalty/hub.fr.html#loyalty-opportunities"
         },
         {
@@ -28,8 +28,8 @@
             "foreground": "#8D153A",
             "background": "#ED4776"
           },
-          "title": "Exemple : modifiez vos défis sans enregistrer",
-          "description": "Texte de test en français.",
+          "title": "Modifiez vos défis sans enregistrer",
+          "description": "Les brouillons de défi sont désormais enregistrés automatiquement : vous pouvez publier ou générer un parcours immédiatement.",
           "href": "generated/ajo/2026/10/loyalty/hub.fr.html#autosave-challenge-drafts"
         }
       ],

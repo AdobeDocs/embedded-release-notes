@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/toast_registry.py validate
+      - run: python3 scripts/release_files.py validate
       - run: python3 scripts/hub_links.py check

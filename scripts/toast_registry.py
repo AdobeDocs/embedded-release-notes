@@ -7,6 +7,16 @@ from pathlib import Path
 
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# Experience League language codes (fr, de, ja, pt-br, zh-hans...). English has no code.
+LOCALE_PATTERN = r"[a-z]{2,3}(?:-[a-z0-9]+)*"
+HUB_PATTERN = rf"hub(?:\.{LOCALE_PATTERN})?\.html"
+REGISTRY_NAME = re.compile(rf"^toast\.({LOCALE_PATTERN})\.json$")
+
+
+def locale_of(path):
+    """toast.json -> None (English); toast.fr.json -> 'fr'."""
+    match = REGISTRY_NAME.fullmatch(Path(path).name)
+    return match.group(1) if match else None
 REQUIRED_TOAST_KEYS = {
     "id",
     "surface",
@@ -76,11 +86,11 @@ def validate_toast(toast, index):
                 if not str(item.get(field, "")).strip():
                     errors.append(f"{prefix}.{field} is required")
             if "href" in item and not re.fullmatch(
-                r"generated/[a-z0-9-]+/[0-9]{4}/[0-9]{2}/[a-z0-9-]+/hub\.html#[a-z0-9]+(?:-[a-z0-9]+)*",
+                rf"generated/[a-z0-9-]+/[0-9]{{4}}/[0-9]{{2}}/[a-z0-9-]+/{HUB_PATTERN}#[a-z0-9]+(?:-[a-z0-9]+)*",
                 str(item["href"]),
             ):
                 errors.append(
-                    f"{prefix}.href must be a generated hub.html with a #item-id anchor"
+                    f"{prefix}.href must be a generated hub.html or hub.<language>.html with a #item-id anchor"
                 )
             icon = item.get("icon")
             if not isinstance(icon, dict):
@@ -100,11 +110,11 @@ def validate_toast(toast, index):
             errors.append(f"toasts[{index}].action.label is required")
         href = str(action.get("href", ""))
         if not re.fullmatch(
-            r"generated/[a-z0-9-]+/[0-9]{4}/[0-9]{2}/[a-z0-9-]+/hub\.html",
+            rf"generated/[a-z0-9-]+/[0-9]{{4}}/[0-9]{{2}}/[a-z0-9-]+/{HUB_PATTERN}",
             href,
         ):
             errors.append(
-                f"toasts[{index}].action.href must point to a generated hub.html"
+                f"toasts[{index}].action.href must point to a generated hub.html or hub.<language>.html"
             )
 
     dismiss = toast["dismiss"]
@@ -115,7 +125,7 @@ def validate_toast(toast, index):
     return errors
 
 
-def validate_references(toast, index, repo_root):
+def validate_references(toast, index, repo_root, locale=None):
     errors = []
     source_request = toast.get("source_request", "")
     request_path = (repo_root / source_request).resolve()
@@ -144,7 +154,8 @@ def validate_references(toast, index, repo_root):
                 f"toasts[{index}].release.{field} differs from its source request"
             )
 
-    expected_href = f"{request.get('output_directory', '')}hub.html"
+    hub_name = f"hub.{locale}.html" if locale else "hub.html"
+    expected_href = f"{request.get('output_directory', '')}{hub_name}"
     actual_href = toast.get("action", {}).get("href")
     if actual_href != expected_href:
         errors.append(
@@ -172,7 +183,7 @@ def validate_references(toast, index, repo_root):
     return errors
 
 
-def validate_registry(registry, repo_root=None):
+def validate_registry(registry, repo_root=None, locale=None):
     errors = []
     if registry.get("schema_version") != 1:
         errors.append("schema_version must equal 1")
@@ -188,7 +199,7 @@ def validate_registry(registry, repo_root=None):
         if toast.get("surface") != surface:
             errors.append(f"surface key {surface} differs from its value")
         if repo_root is not None:
-            errors.extend(validate_references(toast, index, repo_root))
+            errors.extend(validate_references(toast, index, repo_root, locale))
     return errors
 
 
@@ -197,7 +208,7 @@ def write_registry(path, registry):
 
 
 def command_validate(args):
-    errors = validate_registry(load_json(args.registry), args.registry.resolve().parent)
+    errors = validate_registry(load_json(args.registry), args.registry.resolve().parent, locale_of(args.registry))
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
@@ -208,7 +219,7 @@ def command_validate(args):
 
 def command_list(args):
     registry = load_json(args.registry)
-    errors = validate_registry(registry, args.registry.resolve().parent)
+    errors = validate_registry(registry, args.registry.resolve().parent, locale_of(args.registry))
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
@@ -220,7 +231,7 @@ def command_list(args):
 
 def command_resolve(args):
     registry = load_json(args.registry)
-    errors = validate_registry(registry, args.registry.resolve().parent)
+    errors = validate_registry(registry, args.registry.resolve().parent, locale_of(args.registry))
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
@@ -245,7 +256,7 @@ def command_upsert(args):
     surfaces = dict(registry.get("surfaces", {}))
     surfaces[entry["surface"]] = entry
     registry["surfaces"] = dict(sorted(surfaces.items()))
-    errors = validate_registry(registry, args.registry.resolve().parent)
+    errors = validate_registry(registry, args.registry.resolve().parent, locale_of(args.registry))
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

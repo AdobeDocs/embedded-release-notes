@@ -169,5 +169,62 @@ class ToastRegistryTest(unittest.TestCase):
             self.assertIn("href must be a generated hub.html", bad.stderr)
 
 
+class LocalizedRegistryTest(unittest.TestCase):
+    """toast.<language>.json: same contract, link to hub.<language>.html."""
+
+    def make_repo(self, root, href="generated/ajo/2026/10/loyalty/hub.fr.html", write_hub=True):
+        request = root / "requests/ajo/2026/10/loyalty.json"
+        request.parent.mkdir(parents=True)
+        request.write_text(json.dumps({
+            "products": ["ajo"], "deliverables": ["hub", "toast"], "year": 2026, "month": 10,
+            "slug": "loyalty", "toast": {"surface": "loyalty"}, "output_directory": "generated/ajo/2026/10/loyalty/",
+        }), encoding="utf-8")
+        hub_dir = root / "generated/ajo/2026/10/loyalty"
+        hub_dir.mkdir(parents=True)
+        if write_hub:
+            (hub_dir / "hub.fr.html").write_text('<html lang="fr"><div id="un"></div></html>', encoding="utf-8")
+        entry = {
+            "id": "loyalty-2026-10-loyalty", "surface": "loyalty",
+            "release": {"year": 2026, "month": 10, "slug": "loyalty", "label": "Octobre"},
+            "title": "Quoi de neuf",
+            "items": [
+                {"icon": {"name": "insights", "foreground": "#146C43", "background": "#A8E5C8"}, "title": "Un", "description": "Un", "href": href + "#un"},
+                {"icon": {"name": "optimize", "foreground": "#8D153A", "background": "#ED4776"}, "title": "Deux", "description": "Deux"},
+            ],
+            "action": {"label": "Voir", "href": href}, "dismiss": {"label": "Fermer"},
+            "source_request": "requests/ajo/2026/10/loyalty.json",
+        }
+        registry = root / "toast.fr.json"
+        registry.write_text(json.dumps({"schema_version": 1, "surfaces": {"loyalty": entry}}), encoding="utf-8")
+        return registry
+
+    def validate(self, registry):
+        return subprocess.run([sys.executable, str(SCRIPT), "--registry", str(registry), "validate"], capture_output=True, text=True)
+
+    def test_localized_registry_pointing_to_its_hub_is_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            result = self.validate(self.make_repo(Path(d)))
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_localized_registry_pointing_to_english_hub_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            result = self.validate(self.make_repo(Path(d), href="generated/ajo/2026/10/loyalty/hub.html"))
+            self.assertNotEqual(result.returncode, 0)
+
+    def test_localized_registry_without_its_hub_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            result = self.validate(self.make_repo(Path(d), write_hub=False))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("hub.fr.html", result.stderr)
+
+    def test_locale_is_read_from_the_file_name(self):
+        sys.path.insert(0, str(REPO_ROOT / "scripts"))
+        import toast_registry
+        self.assertEqual(toast_registry.locale_of("toast.json"), None)
+        self.assertEqual(toast_registry.locale_of("x/toast.fr.json"), "fr")
+        self.assertEqual(toast_registry.locale_of("toast.pt-br.json"), "pt-br")
+        self.assertEqual(toast_registry.locale_of("toast.FR.json"), None)
+
+
 if __name__ == "__main__":
     unittest.main()

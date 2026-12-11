@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "surfaces": {
+    "loyalty": {
+      "id": "loyalty-2026-10-loyalty",
+      "surface": "loyalty",
+      "release": {
+        "year": 2026,
+        "month": 10,
+        "slug": "loyalty",
+        "label": "Loyalty-Updates Oktober ’26"
+      },
+      "title": "Neuigkeiten zu Loyalty",
+      "items": [
+        {
+          "icon": {
+            "name": "insights",
+            "foreground": "#146C43",
+            "background": "#A8E5C8"
+          },
+          "title": "Finden Sie die nächste wirkungsvolle Challenge",
+          "description": "„Möglichkeiten“ zeigt von KI erkannte Trends und lässt Sie gezielt eine Challenge mit KI erstellen.",
+          "href": "generated/ajo/2026/10/loyalty/hub.de.html#loyalty-opportunities"
+        },
+        {
+          "icon": {
+            "name": "optimize",
+            "foreground": "#8D153A",
+            "background": "#ED4776"
+          },
+          "title": "Challenges ohne Speichern bearbeiten",
+          "description": "Challenge-Entwürfe werden jetzt automatisch gespeichert, sodass Sie sofort veröffentlichen oder eine Journey generieren können.",
+          "href": "generated/ajo/2026/10/loyalty/hub.de.html#autosave-challenge-drafts"
+        }
+      ],
+      "action": {
+        "label": "Neuigkeiten ansehen",
+        "href": "generated/ajo/2026/10/loyalty/hub.de.html"
+      },
+      "dismiss": {
+        "label": "Schließen"
+      },
+      "source_request": "requests/ajo/2026/10/loyalty.json"
+    }
+  }
+}
