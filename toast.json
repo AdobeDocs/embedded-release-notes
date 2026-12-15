@@ -82,45 +82,45 @@
       "source_request": "requests/ajo/2026/10/loyalty.json"
     },
     "orchestrated-campaigns": {
-      "id": "orchestrated-campaigns-2026-10-orchestrated-campaigns",
+      "id": "orchestrated-campaigns-2026-10-orchestrated-campaigns-december",
       "surface": "orchestrated-campaigns",
       "release": {
         "year": 2026,
         "month": 10,
-        "slug": "orchestrated-campaigns",
-        "label": "November and October '26 orchestrated campaigns updates"
+        "slug": "orchestrated-campaigns-december",
+        "label": "December, November and October '26 orchestrated campaigns updates"
       },
       "title": "What's new for orchestrated campaigns",
       "items": [
-        {
-          "icon": {
-            "name": "optimize",
-            "foreground": "#8D153A",
-            "background": "#ED4776"
-          },
-          "title": "Bring any messaging channel into campaigns",
-          "description": "Connect WeChat, Kakao Talk or your own provider through the Channel Builder, and use it like a native channel.",
-          "href": "generated/ajo/2026/10/orchestrated-campaigns/hub.html#custom-outbound-channel"
-        },
         {
           "icon": {
             "name": "coworker",
             "foreground": "#4B3CB7",
             "background": "#8174E8"
           },
-          "title": "Ask Coworker about your campaigns",
-          "description": "Find, filter and inspect orchestrated campaigns from the chat, without the API or browsing the interface.",
-          "href": "generated/ajo/2026/10/orchestrated-campaigns/hub.html#orchestrated-campaigns-skills-in-coworker"
+          "title": "Work with Coworker without leaving the product",
+          "description": "Open the Coworker panel from the top bar and describe what you need in plain language.",
+          "href": "generated/ajo/2026/10/orchestrated-campaigns-december/hub.html#work-with-coworker-without-leaving-journey-optimizer"
+        },
+        {
+          "icon": {
+            "name": "optimize",
+            "foreground": "#8D153A",
+            "background": "#ED4776"
+          },
+          "title": "Build bigger orchestrated campaigns",
+          "description": "A single canvas now supports up to 25 message actions, up from 10.",
+          "href": "generated/ajo/2026/10/orchestrated-campaigns-december/hub.html#increased-message-activity-limit"
         }
       ],
       "action": {
         "label": "See what's new",
-        "href": "generated/ajo/2026/10/orchestrated-campaigns/hub.html"
+        "href": "generated/ajo/2026/10/orchestrated-campaigns-december/hub.html"
       },
       "dismiss": {
         "label": "Dismiss"
       },
-      "source_request": "requests/ajo/2026/10/orchestrated-campaigns.json"
+      "source_request": "requests/ajo/2026/10/orchestrated-campaigns-december.json"
     }
   }
 }
