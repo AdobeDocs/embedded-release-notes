@@ -252,6 +252,20 @@ footer a:hover{color:var(--ink); text-decoration:underline;}
 .focus-item{animation:focusPulse 2.6s ease-out 1;}
 @keyframes focusPulse{0%,35%{box-shadow:0 0 0 6px rgba(250,15,0,.28);background:rgba(250,15,0,.05);}100%{box-shadow:0 0 0 0 rgba(250,15,0,0);background:transparent;}}
 @media (prefers-reduced-motion:reduce){.focus-item{animation:none; outline:3px solid var(--red); outline-offset:8px;}}
+
+.videoband{margin:40px auto 8px;}
+.videocard{display:grid; grid-template-columns:auto 1fr auto; gap:24px; align-items:center; padding:24px 28px; border:1px solid var(--line); border-radius:var(--radius); background:#fff; box-shadow:0 20px 50px -28px rgba(0,0,0,0.25);}
+.videocard .play{width:64px; height:64px; border-radius:50%; background:var(--accent-down); display:flex; align-items:center; justify-content:center;}
+.videocard h3{font-family:'Sora'; font-weight:700; font-size:20px; line-height:1.25; margin:6px 0 6px;}
+.videocard p{font-size:15px; line-height:1.6; color:var(--gray); margin:0;}
+.videocard .btn{cursor:pointer; font-family:inherit;}
+.vmodal{position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.65); display:flex; align-items:center; justify-content:center; padding:24px;}
+.vmodal[hidden]{display:none;}
+.vmodal-box{position:relative; width:min(900px,100%); background:#fff; border-radius:var(--radius); padding:16px 16px 14px;}
+.vmodal-close{position:absolute; top:-14px; right:-14px; width:36px; height:36px; border-radius:50%; border:0; background:#fff; color:#222; font-size:22px; line-height:1; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.vframe{position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#000; margin-bottom:10px;}
+.vframe iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+@media (max-width:720px){.videocard{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -298,6 +312,26 @@ footer a:hover{color:var(--ink); text-decoration:underline;}
     </div>
   </div>
 </header>
+
+
+<section class="wrap videoband reveal" id="loyalty-video">
+  <div class="videocard">
+    <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+    <div>
+      <span class="tag tag-lav">Video · 3 min</span>
+      <h3>Discover Journey Optimizer Loyalty</h3>
+      <p>Learn how to turn loyalty data into personalized experiences with AI-powered insights, adaptive gamification, and unified customer profiles.</p>
+    </div>
+    <button type="button" class="btn btn-accent" id="openVideo" aria-haspopup="dialog">Watch the video</button>
+  </div>
+</section>
+<div class="vmodal" id="videoModal" role="dialog" aria-modal="true" aria-label="Discover Journey Optimizer Loyalty" hidden>
+  <div class="vmodal-box">
+    <button type="button" class="vmodal-close" id="closeVideo" aria-label="Close video">×</button>
+    <div class="vframe"></div>
+    <a class="learn" href="https://experienceleague.adobe.com/en/docs/journey-optimizer-learn/loyalty/introduction/discover-journey-optimizer-loyalty" target="_blank" rel="noopener noreferrer">Watch on Experience League →</a>
+  </div>
+</div>
 
 <div class="tabbar">
   <div class="wrap row">
@@ -507,7 +541,19 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 focusFromHash(false);
 window.addEventListener('load', ()=>{ if(location.hash) { const el=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(el && el.closest('.tabpanel') && el.closest('.tabpanel')!==el) el.scrollIntoView({block:'start'}); } });
 window.addEventListener('hashchange', ()=>focusFromHash(true));
-</script>
 
+(function(){
+  var m=document.getElementById('videoModal'), f=m.querySelector('.vframe'), o=document.getElementById('openVideo');
+  function open(){
+    f.innerHTML='<iframe src="https://video.tv.adobe.com/v/3496441/?learn=on&enablevpops&autoplay=true" title="Discover Journey Optimizer Loyalty" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>';
+    m.hidden=false; document.getElementById('closeVideo').focus();
+  }
+  function close(){ m.hidden=true; f.innerHTML=''; o.focus(); }
+  o.addEventListener('click',open);
+  document.getElementById('closeVideo').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden) close(); });
+})();
+</script>
 </body>
 </html>
