@@ -105,7 +105,7 @@ h1.hero-title{font-size:clamp(34px,4.6vw,51px); font-weight:800; line-height:1.0
 .tabbtn{padding:14px 6px; font-weight:700; font-size:15px; color:var(--gray); position:relative; cursor:pointer; background:none; border:none; font-family:inherit; margin-right:22px;}
 .tabbtn.active{color:var(--ink);}
 .tabbtn.active::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--accent); border-radius:3px;}
-.tabpanel{display:none; padding-top:52px;}
+.tabpanel{display:none; padding-top:52px; scroll-margin-top:190px;}
 .tabpanel.active{display:block;}
 
 /* pre-release / coming soon */
@@ -290,7 +290,7 @@ footer a:hover{color:var(--ink); text-decoration:underline;}
       <h1 class="hero-title disp">Make every loyalty challenge count.</h1>
       <p class="lead">What's new in Adobe Journey Optimizer Loyalty: the October release, plus everything that shipped in September and August.</p>
       <div class="hero-cta">
-        <a class="btn btn-accent" href="#october" onclick="showTab('october')">See October</a>
+        <a class="btn btn-accent" href="#october" onclick="showTab('october'); return false;">See October</a>
         <a class="btn btn-secondary" href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes" target="_blank" rel="noopener noreferrer">Full release notes<svg class="ico" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 3H3.5A1.5 1.5 0 0 0 2 4.5v10A1.5 1.5 0 0 0 3.5 16h10a1.5 1.5 0 0 0 1.5-1.5V11M10.5 2H16v5.5M16 2 8.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="link-quiet" href="https://experienceleague.adobe.com/en/docs/journey-optimizer/using/loyalty-challenges/get-started" target="_blank" rel="noopener noreferrer">Loyalty documentation<svg class="ico" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 3H3.5A1.5 1.5 0 0 0 2 4.5v10A1.5 1.5 0 0 0 3.5 16h10a1.5 1.5 0 0 0 1.5-1.5V11M10.5 2H16v5.5M16 2 8.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
