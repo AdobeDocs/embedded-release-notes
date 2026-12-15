@@ -10,11 +10,11 @@
   ],
   "year": 2026,
   "month": 10,
-  "slug": "orchestrated-campaigns",
+  "slug": "orchestrated-campaigns-december",
   "theme": "Orchestrated campaigns",
   "persona": "Marketer",
-  "release_scope": "last-two-releases",
-  "release_value": "November and October 2026 releases (Orchestrated campaigns), each in its own tab; Coming Soon from the November Coming soon accordion, no pre-release links",
+  "release_scope": "custom",
+  "release_value": "December, November and October 2026 releases (Orchestrated campaigns), each in its own tab; no pre-release links. Intro video: Build an orchestrated campaign",
   "include": [
     "Items that name orchestrated campaigns, including cross-feature items (custom outbound channel, custom metadata)"
   ],
@@ -24,7 +24,7 @@
   "source_repos": [
     "Adobe-Enterprise-Docs/journey-optimizer.en"
   ],
-  "output_directory": "generated/ajo/2026/10/orchestrated-campaigns/",
+  "output_directory": "generated/ajo/2026/10/orchestrated-campaigns-december/",
   "created_on": "2026-11-12",
   "toast": {
     "surface": "orchestrated-campaigns"
